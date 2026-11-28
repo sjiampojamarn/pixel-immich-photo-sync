@@ -13,6 +13,8 @@ PHOTOS_DIR="/photos"
 PENDING_DIR="$BASE_DIR/PhotosPending"
 SYNCED_DIR="$BASE_DIR/PhotosSynced"
 
+mkdir -p "$PENDING_DIR" "$SYNCED_DIR"
+
 ALREADY_SYCNED="$BASE_DIR/alreadySynced.txt"
 PENDING="$BASE_DIR/PhotosPending.txt"
 PHOTOS="$BASE_DIR/Photos.txt"
