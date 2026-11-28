@@ -25,6 +25,7 @@ if [ ! -f "$ALREADY_SYCNED" ]; then
   cat << 'EOF' > "$ALREADY_SYCNED"
 *.part
 *.tmp
+.*.*
 EOF
 fi
 
