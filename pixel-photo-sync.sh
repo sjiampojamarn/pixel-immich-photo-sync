@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ## folders to work with
-## /files/Photos -- original location
+## /photos -- original location
 ## /files/PhotosPending -- pending files
 ## /files/PhotosSynced -- already synced
 ## /files -- default location for stats
@@ -9,7 +9,7 @@
 shopt -s globstar
 
 BASE_DIR="/files"
-PHOTOS_DIR="$BASE_DIR/Photos"
+PHOTOS_DIR="/photos"
 PENDING_DIR="$BASE_DIR/PhotosPending"
 SYNCED_DIR="$BASE_DIR/PhotosSynced"
 
