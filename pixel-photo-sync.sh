@@ -31,7 +31,7 @@ fi
 
 while true; do
   date
-  timeout $((RANDOM % 15 + 1))m inotifywait -e modify,create,delete -r "$PHOTOS_DIR" 
+  timeout $((RANDOM % 15 + 1))m inotifywait -e modify,create,delete,moved_to,moved_from -r "$PHOTOS_DIR" 
   echo "Waiting for 1m ..."
   sleep 1m
 
