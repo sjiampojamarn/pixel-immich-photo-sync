@@ -22,5 +22,4 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && chmod +x *.sh
 
-USER 33:33
 CMD ["/bin/sh", "-c", "./pixel-photo-sync.sh"]
