@@ -1,5 +1,7 @@
 #!/bin/bash
 
+umask 000
+
 ## folders to work with
 ## /photos -- original location
 ## /files/PhotosPending -- pending files
