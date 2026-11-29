@@ -30,11 +30,13 @@ EOF
 fi
 
 while true; do
-  date
+  echo "===== $(date '+%Y-%m-%d %H:%M:%S %Z') ====="
   TIMEOUT_MINUTES=$((RANDOM % 15 + 1))
-  echo "Watching $PHOTOS_DIR; timeout in ${TIMEOUT_MINUTES}m"
+  TIMEOUT_AT=$(date -d "+${TIMEOUT_MINUTES} minutes" '+%H:%M:%S %Z')
+  echo "  Watch   : $PHOTOS_DIR"
+  echo "  Timeout : ${TIMEOUT_MINUTES}m (until $TIMEOUT_AT)"
   timeout "${TIMEOUT_MINUTES}m" inotifywait -e modify,create,delete,moved_to,moved_from -r "$PHOTOS_DIR"
-  echo "Waiting for 1m ..."
+  echo "  Next sync in 1m"
   sleep 1m
 
   ## construct files that are already synced to skip.
@@ -50,7 +52,7 @@ while true; do
   while read -r file ; do rm -f "$PENDING_DIR/$file" ; done < $ALREADY_SYCNED
 
   ## sync files from source; ignore those already synced.
-  echo "rsync from Photos to Pending"
+  echo "  Sync    : $PHOTOS_DIR -> $PENDING_DIR"
   nice rsync -avXAh --progress --delete --delete-excluded --bwlimit=15000 --exclude-from $ALREADY_SYCNED "$PHOTOS_DIR"/**/*.* "$PENDING_DIR"/
 
   ## files in Pending
@@ -62,9 +64,13 @@ while true; do
   # Sort and deduplicate in place
   sort -u -o "$PHOTOS" "$PHOTOS"
 
+  echo "  Counts (lists):"
   wc $PHOTOS
   wc $PENDING
   wc $ALREADY_SYCNED
+  echo "  Pending (actual): $(find "$PENDING_DIR" -type f | wc -l)"
+  echo "  Synced  (actual): $(find "$SYNCED_DIR" -type f | wc -l)"
+  echo
 
 done
 
